@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>哥德巴赫猜想的突破 · 黎曼塔 Lemmata</title>
+  <meta name="description" content="从 30 的三种素数拆法，看陈景润的「1＋2」与强哥德巴赫猜想「1＋1」之间的差距。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>黎曼塔 <span lang="en">Lemmata</span></header>
+  <main>
+    <h1>哥德巴赫猜想的突破</h1>
+    <section>
+      <h2>一个偶数，三种拆法</h2>
+      <p>每个大于 2 的偶数都能写成两个素数之和吗？这就是强哥德巴赫猜想。以 30 为例，它有三种拆法。</p>
+      <p class="sum">30 = 7 + 23 = 11 + 19 = 13 + 17</p>
+      <svg viewBox="0 0 340 150" role="img" aria-label="三条弧线从外到内分别连接 7 和 23、11 和 19、13 和 17，每对素数之和都是 30。">
+        <path d="M20 114 H320 M20 114 A150 108 0 0 1 320 114 M76 114 A94 68 0 0 1 264 114 M130 114 A40 30 0 0 1 210 114"/>
+        <circle cx="20" cy="114" r="3.8"/>
+        <circle cx="76" cy="114" r="3.8"/>
+        <circle cx="130" cy="114" r="3.8"/>
+        <circle cx="210" cy="114" r="3.8"/>
+        <circle cx="264" cy="114" r="3.8"/>
+        <circle cx="320" cy="114" r="3.8"/>
+        <text x="20" y="139">7</text>
+        <text x="76" y="139">11</text>
+        <text x="130" y="139">13</text>
+        <text x="210" y="139">17</text>
+        <text x="264" y="139">19</text>
+        <text x="320" y="139">23</text>
+      </svg>
+    </section>
+    <section>
+      <h2>陈景润的「1＋2」</h2>
+      <p>1966 年，<a href="https://amss.cas.cn/ryszl/cjr/202106/t20210609_6081203.html">陈景润</a>宣布了「1＋2」的结果，1973 年发表了详细证明。每个充分大的偶数 <i>N</i> 都能写成以下两种形式之一，其中 <i>p</i>、<i>q</i>、<i>r</i> 均为素数。</p>
+      <p class="forms"><span><i>N</i> = <i>p</i> + <i>q</i></span>或<span><i>N</i> = <i>p</i> + <i>qr</i></span></p>
+    </section>
+    <section>
+      <h2>距离「1＋1」还有多远？</h2>
+      <p>在 <span>30 = 5 + 5 × 5</span> 中，第二项 25 是合数。「1＋1」要求每个大于 2 的偶数都能拆成两个素数之和。这个猜想至今仍未得到证明。</p>
+    </section>
+  </main>
+</body>
+</html>
