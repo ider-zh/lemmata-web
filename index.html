@@ -3,42 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>哥德巴赫猜想的突破 · 黎曼塔 Lemmata</title>
-  <meta name="description" content="从 30 的三种素数拆法，看陈景润的「1＋2」与强哥德巴赫猜想「1＋1」之间的差距。">
+  <title>哥德巴赫猜想｜从「1＋2」到「1＋1.99681」——GRH 下的证明及 Lean 形式化 · 黎曼塔 Lemmata</title>
+  <meta name="description" content="假设广义黎曼猜想（GRH）成立，本研究进一步证明，即使排除两个素因子相等或大小相近的半素数补项，每个充分大偶数仍有「1＋2」表示。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>黎曼塔 <span lang="en">Lemmata</span></header>
   <main>
-    <h1>哥德巴赫猜想的突破</h1>
+    <h1>哥德巴赫猜想｜<span>从「1＋2」到「1＋1.99681」</span></h1>
+    <p class="subtitle">——GRH 下的证明及 Lean 形式化</p>
+
+    <p>陈氏定理无条件地证明，对每个充分大偶数 <i>N</i>，均能找到一个素数 <i>p</i>，使补项 <span class="math"><i>m</i>=<i>N</i>-<i>p</i></span> 是素数或半素数（两个素数的乘积），即「1＋2」。</p>
+    <p>假设广义黎曼猜想（GRH）成立，本研究进一步证明，<strong>即使排除两个素因子相等或大小相近的半素数补项，每个充分大偶数仍有「1＋2」表示。</strong></p>
+    <p>该结论称为「1＋1.99681」型存在性定理，该定理已完成 Lean 4 形式化证明、内核检查与公理依赖检查。</p>
+    <p>针对本研究所用的 Dirichlet L 函数版 GRH，Anthropic 研究员 Levent Alpöge 和 OpenAI 团队先后公布了 Lean 形式化证明，两份证明均已通过麻省理工学院和滑铁卢大学数学家的独立复核。</p>
+    <a href="images/abstract.png"><img src="images/abstract.png" width="1780" height="655" alt="查看英文论文摘要原图：Toward a Proof of Goldbach’s Conjecture: Factor Separation in Semiprime Complements，Lemmata，2026 年 12 月 23 日"></a>
+    <p>具体来说，本研究证明和 Lean 形式化如下结论：</p>
+
     <section>
-      <h2>一个偶数，三种拆法</h2>
-      <p>每个大于 2 的偶数都能写成两个素数之和吗？这就是强哥德巴赫猜想。以 30 为例，它有三种拆法。</p>
-      <p class="sum">30 = 7 + 23 = 11 + 19 = 13 + 17</p>
-      <svg viewBox="0 0 340 150" role="img" aria-label="三条弧线从外到内分别连接 7 和 23、11 和 19、13 和 17，每对素数之和都是 30。">
-        <path d="M20 114 H320 M20 114 A150 108 0 0 1 320 114 M76 114 A94 68 0 0 1 264 114 M130 114 A40 30 0 0 1 210 114"/>
-        <circle cx="20" cy="114" r="3.8"/>
-        <circle cx="76" cy="114" r="3.8"/>
-        <circle cx="130" cy="114" r="3.8"/>
-        <circle cx="210" cy="114" r="3.8"/>
-        <circle cx="264" cy="114" r="3.8"/>
-        <circle cx="320" cy="114" r="3.8"/>
-        <text x="20" y="139">7</text>
-        <text x="76" y="139">11</text>
-        <text x="130" y="139">13</text>
-        <text x="210" y="139">17</text>
-        <text x="264" y="139">19</text>
-        <text x="320" y="139">23</text>
-      </svg>
+      <h2>一、存在性定理</h2>
+      <p>在 GRH 下，若正偶数 <i>N</i> 满足 <span class="math">ln <i>N</i>≥10<sup>12</sup></span>，<strong>以下两种表示至少有一种成立。</strong></p>
+      <ul>
+        <li><strong>两个素数之和</strong> <span class="math"><i>N</i>=<i>p</i>+<i>p</i>'</span>，其中 <i>p</i> 和 <span class="math"><i>p</i>'</span> 都是素数，可以相等。</li>
+        <li><strong>素数与半素数之和</strong> <span class="math"><i>N</i>=<i>p</i>+<i>q</i>×<i>r</i></span>，其中 <i>p</i>、<i>q</i>、<i>r</i> 均为素数，且 <span class="math"><i>q</i>&lt;<i>r</i></span>。</li>
+      </ul>
     </section>
+
     <section>
-      <h2>陈景润的「1＋2」</h2>
-      <p>1966 年，<a href="https://amss.cas.cn/ryszl/cjr/202106/t20210609_6081203.html">陈景润</a>宣布了「1＋2」的结果，1973 年发表了详细证明。每个充分大的偶数 <i>N</i> 都能写成以下两种形式之一，其中 <i>p</i>、<i>q</i>、<i>r</i> 均为素数。</p>
-      <p class="forms"><span><i>N</i> = <i>p</i> + <i>q</i></span>或<span><i>N</i> = <i>p</i> + <i>qr</i></span></p>
+      <h2>二、半素数补项同时满足两个条件</h2>
+      <ol>
+        <li><strong>中央区间。</strong> 素数 <i>p</i> 和补项 <span class="math"><i>q</i>×<i>r</i></span> 均在开区间（<span class="math"><i>N</i>/4</span>，<span class="math">3<i>N</i>/4</span>）内，关于 <span class="math"><i>N</i>/2</span> 对称。
+          <a href="images/interval.png"><img src="images/interval.png" width="3000" height="585" alt="查看中央区间原图：素数 p 与补项 q×r 位于 N/4 和 3N/4 之间，关于 N/2 对称"></a>
+        </li>
+        <li><strong>因子分离。</strong> 较小的素因子 <span class="math"><i>q</i>&lt;<i>r</i><sup>0.99681</sup></span>。
+          <a href="images/factors.png"><img src="images/factors.png" width="3000" height="883" alt="查看推导原图：由 r ≥ N^0.5008 / 4 和 ln N ≥ 10^12 得 q &lt; r^0.99681，两边同乘 r 得 q×r &lt; r^1.99681"></a>
+        </li>
+      </ol>
     </section>
+
     <section>
-      <h2>距离「1＋1」还有多远？</h2>
-      <p>在 <span>30 = 5 + 5 × 5</span> 中，第二项 25 是合数。「1＋1」要求每个大于 2 的偶数都能拆成两个素数之和。这个猜想至今仍未得到证明。</p>
+      <h2>三、相较于陈氏定理的进展</h2>
+      <ul>
+        <li><strong>从素因子个数到相对大小。</strong><br>陈氏定理中的「2」是补项所含素因子个数的上限，允许两个素因子相等。本研究中的「1.99681」是乘积上界的指数。对所选的半素数补项，两个素因子之比 <span class="math"><i>r</i>/<i>q</i></span> 的下界随 <i>N</i> 增大而趋于无穷。</li>
+        <li><strong>计数范围缩小，表示数下界仍然同阶。</strong><br>在 GRH 下，对每个符合条件的 <i>N</i>，本研究只统计中央区间内的素数补项和满足上述条件的半素数补项。两类合计的表示数下界与陈氏定理的全区间下界相比，仅常数系数有所降低。</li>
+      </ul>
     </section>
   </main>
 </body>
